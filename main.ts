@@ -14,6 +14,12 @@ import { join } from "node:path";
 const WORD = "seagull";
 
 function main(): void {
+  // The gate takes a single word of 1 to 30 characters, never blank
+  // and never more than one token; check the pick against it before
+  // writing, so a bad edit fails here instead of at the gate.
+  if (WORD.length < 1 || WORD.length > 30 || WORD.trim() !== WORD || /\s/.test(WORD)) {
+    throw new Error(`entry must be a single word of 1-30 characters, got ${JSON.stringify(WORD)}`);
+  }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "entry.txt"), WORD, "utf8");
